@@ -14,7 +14,7 @@ export interface IAgent {
   id: string;
   name: string;
   skills: Skill[];
-  capacity: number;
+  capacityPoints: number;
   remainingCapacity: number;
 }
 

@@ -22,13 +22,14 @@ describe("database", () => {
       id: "A1",
       name: "Anika",
       skills: ["api", "ui"],
-      capacity: 4,
+      capacityPoints: 4,
       remainingCapacity: 4,
     });
 
     const requests = fetchAllRequests();
     expect(requests).toHaveLength(9);
     expect(requests[0].id).toBe("R101");
+    expect(requests[0].createdAt).toBe("2026-11-10T09:00:00.000Z");
     requests.forEach((request) => {
       expect(request.assignedAgentId).toBeNull();
       expect(request.unassignedReason).toBeNull();

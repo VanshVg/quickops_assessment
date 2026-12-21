@@ -13,7 +13,7 @@ const createTables = (database: Database.Database) => {
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
       skills TEXT NOT NULL,
-      capacity INTEGER NOT NULL
+      capacity_points INTEGER NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS requests (
@@ -37,7 +37,7 @@ const seedData = (database: Database.Database) => {
   if (count > 0) return;
 
   const insertAgent = database.prepare(
-    "INSERT INTO agents (id, name, skills, capacity) VALUES (?, ?, ?, ?)",
+    "INSERT INTO agents (id, name, skills, capacity_points) VALUES (?, ?, ?, ?)",
   );
   const insertRequest = database.prepare(
     `INSERT INTO requests (id, title, priority, skill, effort_points, created_at)
@@ -50,7 +50,7 @@ const seedData = (database: Database.Database) => {
         agent.id,
         agent.name,
         JSON.stringify(agent.skills),
-        agent.capacity,
+        agent.capacityPoints,
       );
     }
     for (const request of seed.requests) {
@@ -60,7 +60,7 @@ const seedData = (database: Database.Database) => {
         request.priority,
         request.skill,
         request.effortPoints,
-        request.createdAt,
+        new Date(request.createdAt).toISOString(),
       );
     }
   })();

@@ -5,14 +5,14 @@ interface IAgentRow {
   id: string;
   name: string;
   skills: string;
-  capacity: number;
+  capacity_points: number;
   used_capacity: number;
 }
 
 export const fetchAllAgents = (): IAgent[] => {
   const rows = getDb()
     .prepare(
-      `SELECT a.id, a.name, a.skills, a.capacity,
+      `SELECT a.id, a.name, a.skills, a.capacity_points,
               COALESCE(SUM(r.effort_points), 0) AS used_capacity
        FROM agents a
        LEFT JOIN requests r ON r.assigned_agent_id = a.id
@@ -25,7 +25,7 @@ export const fetchAllAgents = (): IAgent[] => {
     id: row.id,
     name: row.name,
     skills: JSON.parse(row.skills),
-    capacity: row.capacity,
-    remainingCapacity: row.capacity - row.used_capacity,
+    capacityPoints: row.capacity_points,
+    remainingCapacity: row.capacity_points - row.used_capacity,
   }));
 };
