@@ -1,4 +1,5 @@
 import { IRequest } from "@/database/types";
+import { formatDate } from "@/lib/utils/date.util";
 import {
   NOT_RUN_LABEL,
   PRIORITY_COLORS,
@@ -23,9 +24,6 @@ const AssignmentStatus = ({ request }: { request: IRequest }) => {
   }
   return <span className="opacity-40">{NOT_RUN_LABEL}</span>;
 };
-
-const formatDate = (date: string) =>
-  `${new Date(date).toLocaleString("en-IN", { timeZone: "UTC" })} UTC`;
 
 interface IRequestTableProps {
   requests: IRequest[];
